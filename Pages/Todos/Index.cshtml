@@ -1,4 +1,37 @@
 ﻿@page
 @model TodoApp.Pages.Todos.IndexModel
 @{
+	ViewData["Title"] = "Görevler";
 }
+<div class="table-responsive">
+	<table class="table table-hover align-middle">
+		<thead>
+			<tr>
+				<th>Başlık</th>
+				<th class="d-none d-md-table-cell">Açıklama</th>
+				<th>Öncelik</th>
+				<th>Bitiş Tarihi</th>
+				<th>Durum</th>
+				<th></th>
+			</tr>
+		</thead>
+		<tbody>
+			@foreach(var t in Model.Items)
+			{
+				<tr>
+					<td>@t.Title</td>
+					<td class="d-none d-md-table-cell">@t.Description</td>
+					<td>
+						@t.Priority
+					</td>
+					<td>@t.DueDate</td>
+					<td>@t.DueDate</td>
+					<td>
+						@*Butonlar*@
+					</td>
+
+				</tr>
+			}
+		</tbody>
+	</table>
+</div>
